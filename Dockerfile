@@ -1,11 +1,16 @@
-# Use Python as base image
+# Use Python 3.11 specifically
 FROM python:3.11-slim
 
-# Install system dependencies for database
+# Install system dependencies
 RUN apt-get update && apt-get install -y \
     gcc \
     g++ \
+    curl \
     && rm -rf /var/lib/apt/lists/*
+
+# Install Node.js
+RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+    && apt-get install -y nodejs
 
 # Set working directory
 WORKDIR /app
@@ -13,43 +18,21 @@ WORKDIR /app
 # Copy requirements
 COPY requirements.txt ./
 
-# Install dependencies
+# Install Python dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy source code
 COPY . .
 
-# Build the frontend
+# Build frontend
 WORKDIR /app/frontend
-RUN npm install
-RUN npm run build
+RUN npm install && npm run build
 
+# Go back to app directory
 WORKDIR /app
 
-# Copy built frontend
-RUN mkdir -p static && cp -r frontend/dist/* static/
-
-# Initialize database
-RUN python -c "
-import asyncio
-from backend.database import create_tables, get_engine
-from backend.models.user import User
-from sqlalchemy.ext.asyncio import AsyncSession
-import bcrypt
-
-async def init():
-    engine = get_engine()
-    await create_tables(engine)
-    async with AsyncSession(engine) as session:
-        admin = User(username='admin', password=bcrypt.hashpw(b'admin', bcrypt.gensalt()).decode(), role='admin')
-        session.add(admin)
-        await session.commit()
-
-asyncio.run(init())
-"
-
 # Expose port
-EXPOSE 8000
+EXPOSE 3000
 
 # Start the server
 CMD ["python", "main.py"]

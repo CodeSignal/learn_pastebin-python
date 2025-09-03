@@ -39,7 +39,7 @@ function Login({ onLogin }: LoginProps) {
 
   return (
     <div style={styles.loginContainer}>
-      <h2 style={styles.loginTitle}>Login to Python Code Snippet Tool</h2>
+      <h2 style={styles.loginTitle}>Login to CodeSignal Learn Pastebin</h2>
       <form style={styles.loginForm} onSubmit={handleSubmit}>
         <input
           style={styles.input}

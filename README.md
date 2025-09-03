@@ -30,8 +30,8 @@ DO NOT USE THIS IN PRODUCTION!
 
 ## Prerequisites
 
-- Python 3.9 or higher
-- Node.js (v14 or higher)
+- Python 3.11 (required - Python 3.13 has compatibility issues with some dependencies)
+- Node.js (v18 or higher)
 - npm (Node Package Manager)
 
 ## Installation
@@ -39,33 +39,47 @@ DO NOT USE THIS IN PRODUCTION!
 1. Clone the repository:
 ```bash
 git clone [repository-url]
-cd python-pastebin
+cd python-learn_pastebin
 ```
 
-2. Install Python dependencies:
+2. Create and activate virtual environment:
 ```bash
+# Create virtual environment
+python3.11 -m venv venv
+
+# Activate virtual environment
+# On macOS/Linux:
+source venv/bin/activate
+# On Windows:
+venv\Scripts\activate
+```
+
+3. Install Python dependencies:
+```bash
+pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-3. Install frontend dependencies:
+4. Install frontend dependencies and build:
 ```bash
 cd frontend
 npm install
+npm run build
 cd ..
 ```
 
-4. Start the backend and frontend development server:
+5. Start the application:
 ```bash
 python main.py
 ```
 
 ## Usage
 
-1. Access the application at `http://localhost:8000`
+1. Access the application at `http://localhost:3000`
 
 2. Login with default credentials:
    - Username: `admin`
-   - Password: `admin`
+   - Password: `codesignal`
 
 3. Create new snippets:
    - Enter a title
@@ -82,19 +96,38 @@ python main.py
    - Use the generated URL (format: `/snippet/:id`)
    - Edit and save changes as needed
 
+## Development
+
+### Running in Development Mode
+```bash
+# Ensure virtual environment is activated
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Run backend (will also serve frontend)
+python main.py
+```
+
+The application runs on port 3000 by default.
+
+### Troubleshooting
+
+If you encounter issues:
+
+1. **Python version issues**: Ensure you're using Python 3.11. Python 3.13 has compatibility issues with current SQLAlchemy versions.
+2. **Installing Python 3.11**:
+   - macOS: `brew install python@3.11`
+   - Ubuntu: `sudo apt install python3.11 python3.11-venv`
+   - Windows: Download from python.org
+3. **Module not found errors**: Make sure virtual environment is activated and dependencies are installed
+4. **Port already in use**: The app will try to use port 3000
+5. **Database issues**: Delete `database.sqlite` file and restart
+
 ## API Endpoints
 
 - `POST /api/auth/login` - User authentication
 - `POST /api/auth/register` - User registration
 - `POST /api/snippets` - Create/update snippets
 - `GET /api/snippets/:id` - Retrieve a specific snippet
-
-## Development
-
-Both backend and frontend run on port 8000:
-```bash
-python main.py
-```
 
 ## Contributing
 
