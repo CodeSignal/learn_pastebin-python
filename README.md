@@ -30,7 +30,7 @@ DO NOT USE THIS IN PRODUCTION!
 
 ## Prerequisites
 
-- Python 3.11 (required - Python 3.13 has compatibility issues with some dependencies)
+- Python 3.10 (required for dependency compatibility)
 - Node.js (v18 or higher)
 - npm (Node Package Manager)
 
@@ -45,7 +45,7 @@ cd python-learn_pastebin
 2. Create and activate virtual environment:
 ```bash
 # Create virtual environment
-python3.11 -m venv venv
+python3.10 -m venv venv
 
 # Activate virtual environment
 # On macOS/Linux:
@@ -113,7 +113,7 @@ The application runs on port 3000 by default.
 
 If you encounter issues:
 
-1. **Python version issues**: Ensure you're using Python 3.11. Python 3.13 has compatibility issues with current SQLAlchemy versions.
+1. **Python version issues**: Ensure you're using Python 3.8+
 2. **Installing Python 3.11**:
    - macOS: `brew install python@3.11`
    - Ubuntu: `sudo apt install python3.11 python3.11-venv`

@@ -1,5 +1,5 @@
-# Use Python 3.11 specifically
-FROM python:3.11-slim
+# Use Python 3.10 specifically
+FROM python:3.10-slim
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
