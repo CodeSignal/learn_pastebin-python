@@ -31,7 +31,7 @@ function App() {
       <div style={styles.container}>
         <header style={styles.header}>
           <div style={{ width: '100%', textAlign: 'center' }}>
-            <h1>Python Code Snippet Tool</h1>
+            <h1>CodeSignal Learn Pastebin</h1>
           </div>
           {user && (
             <div style={styles.headerControls}>

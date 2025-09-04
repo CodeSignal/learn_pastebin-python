@@ -28,16 +28,16 @@ async def startup_event():
     engine = get_engine()
     await create_tables(engine)
     
-    # Create default admin user
+    # Create default test user
     async with async_session() as session:
         from sqlalchemy import select
         result = await session.execute(select(User).where(User.username == 'admin'))
-        existing_admin = result.scalar_one_or_none()
+        existing_user = result.scalar_one_or_none()
         
-        if not existing_admin:
-            hashed_password = bcrypt.hashpw(b'admin', bcrypt.gensalt()).decode('utf-8')
-            admin = User(username='admin', password=hashed_password, role=Role.ADMIN)
-            session.add(admin)
+        if not existing_user:
+            hashed_password = bcrypt.hashpw(b'codesignal', bcrypt.gensalt()).decode('utf-8')
+            test_user = User(username='admin', password=hashed_password, role=Role.ADMIN)
+            session.add(test_user)
             await session.commit()
 
 # Include routers
