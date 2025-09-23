@@ -27,6 +27,7 @@ function Login({ onLogin }: LoginProps) {
       
       if (response.ok) {
         const { token } = await response.json();
+        localStorage.setItem('user', JSON.stringify({ username, token }));
         onLogin({ username, token });
         navigate("/");
       } else {
